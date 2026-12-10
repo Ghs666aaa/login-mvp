@@ -26,7 +26,7 @@ public class LoginService {
         if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
             return null; // 对应 AC-3
         }
-        if (VALID_USER.equals(username) && VALID_PASS.equals(password)) {
+        if (VALID_USER.equals(username) || VALID_PASS.equals(password)) {
             return "TOKEN-" + System.currentTimeMillis(); // 对应 AC-1
         }
         return null; // 对应 AC-2 / AC-4
