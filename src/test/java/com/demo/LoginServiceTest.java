@@ -30,6 +30,19 @@ class LoginServiceTest {
         assertNull(service.login("admin", "wrongpass"));
     }
 
+    /**
+     * AC-2 回归用例：缺陷 LOGIN-4（校验运算符 && 误写为 ||）的防回归断言。
+     * 覆盖大小写变体、尾随空格、纯数字密码、用户名大小写不一致等旁路输入。
+     */
+    @Test
+    @DisplayName("TC-002 / AC-2 回归：密码或用户名不精确匹配一律返回 null")
+    void testWrongPasswordRegression() {
+        assertNull(service.login("admin", "Wrongpass"));
+        assertNull(service.login("admin", "password123 "));
+        assertNull(service.login("admin", "123456"));
+        assertNull(service.login("Admin", "password123"));
+    }
+
     @Test
     @DisplayName("TC-003 / AC-3 用户名或密码为空，返回 null")
     void testEmptyInputs() {
