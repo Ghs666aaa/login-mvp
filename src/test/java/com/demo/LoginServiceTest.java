@@ -22,6 +22,13 @@ class LoginServiceTest {
         String token = service.login("admin", "password123");
         assertNotNull(token);
         assertTrue(token.startsWith("TOKEN-"));
+
+        // 变更 LOGIN-7 / LOGIN-8：构造器注入自定义凭证后，新凭证可登录、默认凭证不再放行
+        LoginService custom = new LoginService("alice", "secret789");
+        String customToken = custom.login("alice", "secret789");
+        assertNotNull(customToken);
+        assertTrue(customToken.startsWith("TOKEN-"));
+        assertNull(custom.login("admin", "password123"));
     }
 
     @Test
