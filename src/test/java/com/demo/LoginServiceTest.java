@@ -49,6 +49,7 @@ class LoginServiceTest {
         assertNull(service.login("", "password123"));
         assertNull(service.login(null, null));
         assertNull(service.login("admin", ""));
+        assertNull(service.login("admin", null));
         assertNull(service.login(null, "password123"));
     }
 
