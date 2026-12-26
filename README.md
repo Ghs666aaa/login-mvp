@@ -65,3 +65,14 @@ mvn test
 ```
 
 预期输出：`Tests run: 5, Failures: 0, Errors: 0, Skipped: 0`，`BUILD SUCCESS`。
+
+## 6. 覆盖率度量（JaCoCo）
+
+`mvn test` 会在 `test` 阶段自动生成 JaCoCo 报告：
+
+```
+target/site/jacoco/index.html    # 浏览器打开即可查看
+```
+
+当前基线（`LoginService`）：指令覆盖 100%（28/28）、分支覆盖 100%（12/12）、行覆盖 100%（6/6）、方法覆盖 100%（2/2）。
+
